@@ -195,6 +195,48 @@
 
 ``` 
 ## Тестування
-<p align=left>
-<img src="result.png">
-</p>
+Запуск тестів:
+```
+* (load "lab5.lisp")
+T
+
+* (load "lab5-tests.lisp")
+T
+
+* (test-lab5)
+passed... parse-float
+passed... parse-float without dot
+passed... all projects
+passed... all models
+passed... project by id
+passed... projects by model-id
+passed... two filters
+passed... models by type
+passed... no matches
+passed... write and read back
+passed... hash-table count
+passed... hash-table name
+passed... hash-table accuracy
+NIL
+```
+Перевірка виводу вмісту таблиць:
+``` 
+* (print-records (funcall (select "projects.csv" :project)) :project)
+ID                  NAME                CLIENT              MODEL-ID            BUDGET              START-YEAR          
+1                   Smart Diagnostics   MedCrop             1                   150000.0            2022                
+2                   Chat Assistant      RetailOne           2                   80000.0             2023                
+3                   Crop Monitor        AgroTech            3                   120000.0            2021                
+4                   Fraud Detector      BankPlus            2                   200000.0            2023                
+5                   Route Optimizer     LogiTrans           4                   95000.0             2024                
+NIL
+```
+Перевірка запису в файл:
+``` 
+* (write-table "selected.csv" (funcall (select "projects.csv" :project) :start-year 2023) :project)
+NIL
+```
+Вміст файлу `selected.csv`:
+| id | name | client | model-id | budget | start-year |
+|----|------|--------|----------|--------|------------|
+| 1 | Chat Assistant | RetailOne | 2 | 80000 | 2023 |
+| 2 | Fraud Detector | BankPlus | 2 | 200000 | 2023 |
