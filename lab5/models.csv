@@ -1,0 +1,5 @@
+id;name;developer;model-type;parameters;accuracy
+1;MedNet;DeepHealth;CNN;0.5;0.94
+2;TextGen;OpenLab;Transformer;7.0;0.89
+3;AgroVision;FieldAI;CNN;0.3;0.91
+4;PathFinder;RouteAI;GNN;1.2;0.87
